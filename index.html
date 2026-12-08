@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>财报分析助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#0d9488;--accent-dark:#0d9488;--accent-soft:#0d948818}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">📊</div>
+    <div><h1>财报分析助手<span class="beta">演示 Demo</span></h1>
+      <p>三张表丢进来，关键变化和风险点自己跳出来</p></div>
+  </div>
+  <div class="badges"><span class="badge">金融</span>
+    <span class="badge alt">知识整合</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">已解析财报</div>
+        <div class="kpi-value">1,286 份</div><div class="kpi-change">+84 本月</div></div>
+      <div class="kpi"><div class="kpi-label">指标自动提取</div>
+        <div class="kpi-value">186 项</div><div class="kpi-change">覆盖率 98.4%</div></div>
+      <div class="kpi"><div class="kpi-label">分析耗时</div>
+        <div class="kpi-value">6 min</div><div class="kpi-change">原 4 h</div></div>
+      <div class="kpi"><div class="kpi-label">引用溯源</div>
+        <div class="kpi-value">100%</div><div class="kpi-change">定位到报表行</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>指标</th><th>本期</th><th>同比</th><th>行业位置</th></tr></thead><tbody>
+        <tr><td>毛利率</td><td>28.4%</td><td>-4.2pct</td><td>偏低</td></tr>
+        <tr><td>研发费用率</td><td>8.6%</td><td>+1.8pct</td><td>偏高</td></tr>
+        <tr><td>经营现金流</td><td>-1.8 亿</td><td>转负</td><td>预警</td></tr>
+        <tr><td>应收账款周转</td><td>104 天</td><td>+36 天</td><td>恶化</td></tr>
+        <tr><td>ROE</td><td>9.2%</td><td>-1.6pct</td><td>中下</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">三表解析</span>
+        <span class="cap">同比归因</span>
+        <span class="cap">同行对比</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        财报分析助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="2026 Q3 财报 PDF 库.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">2026 Q3 财报 PDF 库.pdf</div>
+          <div class="doc-meta"><span>486 片段</span><span>2026-11-02</span></div></div>
+        <div class="doc" data-name="财务指标口径手册.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">财务指标口径手册.xlsx</div>
+          <div class="doc-meta"><span>186 片段</span><span>2026-09-12</span></div></div>
+        <div class="doc" data-name="行业对比数据库 2026.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">行业对比数据库 2026.xlsx</div>
+          <div class="doc-meta"><span>1,240 片段</span><span>2026-12-01</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>财报分析助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "财报分析助手",
+  "chats": [
+    [
+      "这家公司 Q3 毛利率为什么下滑？",
+      "Q3 毛利率 28.4%，同比下降 4.2pct。拆解：营业成本同比 +18.6% 而收入仅 +9.2%。附注显示主要原材料（铜）采购均价上涨 22%，且新产线爬坡期良率仅 82%（去年 94%）。两项合计解释约 3.6pct，剩余 0.6pct 为产品结构变化。",
+      "2026 Q3 财报附注 P.42 · 大宗商品数据"
+    ],
+    [
+      "现金流有风险吗？",
+      "经营性现金流净额 -1.8 亿（去年 +0.6 亿），但净利润 +1.2 亿，背离明显。应收账款周转天数从 68 天升至 104 天，存货周转天数 +18 天。货币资金 4.2 亿，短期借款 6.8 亿，速动比率 0.68。建议关注回款能力与短期偿债压力。",
+      "现金流量表 · 资产负债表 2026Q3"
+    ],
+    [
+      "和同行比怎么样？",
+      "选取 5 家可比公司：毛利率 28.4% 低于行业中位 34.2%；研发费用率 8.6% 高于行业中位 5.4%；ROE 9.2% 略低于行业中位 10.8%。整体呈「高研发、低毛利」特征，需观察新产品放量节奏。",
+      "行业对比数据库 · 申万二级分类"
+    ]
+  ],
+  "steps": [
+    [
+      "文档解析",
+      "完成",
+      "PDF 财报 1,286 份"
+    ],
+    [
+      "指标抽取",
+      "完成",
+      "三大报表 186 项指标"
+    ],
+    [
+      "同比环比",
+      "完成",
+      "自动计算变动"
+    ],
+    [
+      "异常归因",
+      "完成",
+      "毛利率 -4.2pct 已拆解"
+    ],
+    [
+      "报告生成",
+      "待确认",
+      "分析报告草案待分析师确认"
+    ]
+  ],
+  "features": [
+    "三表解析",
+    "同比归因",
+    "同行对比"
+  ],
+  "domain": "金融"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
